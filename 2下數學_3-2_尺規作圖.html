@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學 3-2｜尺規作圖 學習整理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f0;
+    --bg2: #e4ebe4;
+    --ink: #1a2218;
+    --ink2: #334530;
+    --ink3: #5a7055;
+    --accent: #2d6a2d;
+    --accent2: #e07b39;
+    --accent3: #2980b9;
+    --accent4: #c0392b;
+    --gold: #8a6800;
+    --teal: #1a7a6e;
+    --card: #f8faf8;
+    --border: #c8d8c8;
+    --shadow: rgba(26,34,24,0.10);
+    --callout-key: #f0f7e8;
+    --callout-key-border: #5a9e2f;
+    --callout-tip: #e8f4fb;
+    --callout-tip-border: #2980b9;
+    --callout-img: #fef9e7;
+    --callout-img-border: #e07b39;
+    --callout-warn: #fdf0f0;
+    --callout-warn-border: #c0392b;
+    --step-bg: #f5f8f5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: #f0f4f0;
+    padding: 52px 40px 42px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 18px,
+      rgba(255,255,255,0.025) 18px, rgba(255,255,255,0.025) 19px
+    );
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,106,45,.18) 0%, transparent 70%);
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .3em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .header-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1.12;
+    position: relative;
+  }
+  .header-title span { color: var(--accent2); }
+  .header-sub {
+    font-size: 13.5px;
+    color: rgba(240,244,240,.5);
+    margin-top: 14px;
+    font-weight: 300;
+    letter-spacing: .06em;
+  }
+  .chapter-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+    letter-spacing: .12em;
+    position: relative;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 22px 88px;
+  }
+
+  /* ── TOC MAP ── */
+  .toc-section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 38px 40px;
+    margin: 40px 0 52px;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .toc-section h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 26px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .logic-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lf-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+  .lf-node {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    transition: all .2s;
+  }
+  .lf-node:hover { border-color: var(--accent); box-shadow: 0 2px 10px var(--shadow); }
+  .lf-node a { text-decoration: none; color: var(--ink); }
+  .lf-node a:hover .node-title { color: var(--accent); }
+  .node-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink3);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .node-title {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+  .node-sub {
+    font-size: 11px;
+    color: var(--ink3);
+    display: block;
+  }
+  .lf-arrow {
+    text-align: center;
+    font-size: 20px;
+    color: var(--ink3);
+  }
+  .lf-center {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .lf-center a { color: #fff; }
+  .lf-center .node-num, .lf-center .node-sub { color: rgba(255,255,255,.6); }
+  .lf-center .node-title { color: #fff; font-size: 16px; }
+  .lf-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section { margin-bottom: 60px; }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--ink);
+    padding: 26px 0 15px;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title .sec-num {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .sub-section { margin-bottom: 40px; }
+  .sub-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink2);
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent2);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: 8px;
+    padding: 17px 20px;
+    margin: 16px 0;
+    border-left: 5px solid;
+  }
+  .callout-key { background: var(--callout-key); border-color: var(--callout-key-border); }
+  .callout-tip { background: var(--callout-tip); border-color: var(--callout-tip-border); }
+  .callout-img { background: var(--callout-img); border-color: var(--callout-img-border); }
+  .callout-warn { background: var(--callout-warn); border-color: var(--callout-warn-border); }
+
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 7px;
+  }
+  .callout-key .callout-label { color: var(--accent); }
+  .callout-tip .callout-label { color: var(--accent3); }
+  .callout-img .callout-label { color: var(--gold); }
+  .callout-warn .callout-label { color: var(--accent4); }
+
+  .callout h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .callout p, .callout li { font-size: 14.5px; color: var(--ink2); line-height: 1.8; }
+  .callout ul { padding-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+  .callout .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,.07);
+    padding: 7px 13px;
+    border-radius: 5px;
+    margin-top: 9px;
+    font-size: 14.5px;
+    color: var(--ink);
+    display: inline-block;
+  }
+
+  /* ── CONSTRUCTION CARD ── */
+  .construct-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 3px 14px var(--shadow);
+  }
+  .construct-header {
+    background: var(--ink2);
+    color: #f0f4f0;
+    padding: 13px 22px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .construct-num {
+    background: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .construct-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .construct-body { padding: 22px 26px; }
+
+  /* ── GOAL BOX ── */
+  .goal-box {
+    background: var(--bg2);
+    border-radius: 7px;
+    padding: 13px 18px;
+    margin-bottom: 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+  }
+  .goal-box strong { color: var(--accent); }
+
+  /* ── STEPS DISPLAY ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .step-card {
+    background: var(--step-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .step-card p {
+    font-size: 13.5px;
+    color: var(--ink2);
+    line-height: 1.75;
+  }
+  .step-card .step-svg {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ── IDEA BOX ── */
+  .idea-box {
+    background: linear-gradient(135deg, #f0f7e8 0%, #e8f4e8 100%);
+    border: 1.5px solid var(--callout-key-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .idea-box .idea-label {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── COLLAPSIBLE ── */
+  .solution-toggle {
+    width: 100%;
+    background: none;
+    border: 1.5px solid var(--accent3);
+    border-radius: 6px;
+    padding: 10px 17px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent3);
+    display: flex; align-items: center; gap: 7px;
+    transition: all .2s;
+    margin-top: 8px;
+  }
+  .solution-toggle:hover { background: var(--callout-tip); }
+  .solution-toggle .toggle-arrow { margin-left: auto; transition: transform .25s; font-size: 17px; }
+  .solution-toggle.open .toggle-arrow { transform: rotate(180deg); }
+  .solution-toggle.open { background: var(--callout-tip); border-radius: 6px 6px 0 0; }
+
+  .solution-body {
+    display: none;
+    border: 1.5px solid var(--accent3);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 17px 20px;
+    background: var(--callout-tip);
+  }
+  .solution-body.show { display: block; }
+
+  .sol-step {
+    display: flex; gap: 12px;
+    margin-bottom: 11px;
+    align-items: flex-start;
+  }
+  .sol-num {
+    background: var(--accent3);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .sol-content { font-size: 14px; color: var(--ink2); line-height: 1.8; }
+  .sol-content .math {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(41,128,185,.12);
+    padding: 2px 7px; border-radius: 3px;
+    font-size: 13px; color: var(--accent3);
+  }
+  .sol-content strong { color: var(--accent4); }
+
+  /* ── THEOREM ── */
+  .theorem {
+    background: linear-gradient(135deg, #e8f4e0 0%, #f0f8e8 100%);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .theorem::before {
+    content: '定義';
+    position: absolute; top: -1px; right: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 9px 3px;
+    border-radius: 0 0 5px 5px;
+    letter-spacing: .1em;
+  }
+  .theorem h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15.5px; font-weight: 700;
+    color: var(--ink); margin-bottom: 7px;
+  }
+  .theorem p { font-size: 14.5px; color: var(--ink2); }
+  .theorem .t-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: var(--accent);
+    font-weight: 600; display: block;
+    margin-top: 8px;
+    background: rgba(45,106,45,.1);
+    padding: 7px 13px; border-radius: 5px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .compare-table th {
+    background: var(--ink2);
+    color: #f0f4f0;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .compare-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink2);
+    text-align: center;
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--bg2); }
+  .compare-table td:first-child {
+    font-weight: 700;
+    color: var(--accent);
+    text-align: left;
+  }
+
+  /* ── SUMMARY GRID ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 17px;
+    border-top: 3px solid var(--accent);
+  }
+  .summary-card.orange { border-top-color: var(--accent2); }
+  .summary-card.blue { border-top-color: var(--accent3); }
+  .summary-card.red { border-top-color: var(--accent4); }
+  .summary-card h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14.5px; font-weight: 700;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .summary-card p { font-size: 13px; color: var(--ink2); line-height: 1.75; }
+
+  /* ── BACK LINK ── */
+  .back-to-map {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--ink3);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 13px; border-radius: 20px;
+    margin-bottom: 10px;
+    transition: all .2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .back-to-map:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* ── TOOL BOX ── */
+  .tool-row {
+    display: flex; gap: 16px; margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tool-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px; color: var(--ink2);
+  }
+  .tool-chip .chip-icon { font-size: 22px; }
+  .tool-chip strong { color: var(--ink); }
+
+  /* ── NOTICE ── */
+  .notice {
+    background: var(--callout-warn);
+    border: 1.5px solid var(--callout-warn-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .notice strong { color: var(--accent4); }
+
+  /* ── ANIMATION FOR STEPS ── */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-card { animation: slideIn .3s ease both; }
+
+  @media (max-width: 620px) {
+    .lf-row { grid-template-columns: 1fr; }
+    .lf-arrow { display: none; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .site-header { padding: 36px 18px 28px; }
+    .page-wrap { padding-left: 14px; padding-right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="page-wrap" style="padding-bottom:0;">
+    <div class="header-label">國中數學 二年級下學期 第三章</div>
+    <div class="chapter-badge">Chapter 3-2</div>
+    <h1 class="header-title">尺規<span>作圖</span></h1>
+    <p class="header-sub">Compass &amp; Straightedge Construction ／ 三角形的基本性質</p>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- ═══════════════════════════════════════════
+       TOC / LOGIC MAP
+  ═══════════════════════════════════════════ -->
+  <section class="toc-section" id="toc">
+    <h2>🗺️ 學習架構與內容邏輯圖</h2>
+
+    <div class="logic-flow">
+
+      <!-- 行1：尺規作圖定義 -->
+      <div class="lf-row">
+        <div class="lf-node lf-center">
+          <a href="#sec0">
+            <span class="node-num">前置概念</span>
+            <span class="node-title">尺規作圖的定義</span>
+            <span class="node-sub">只用直尺（畫線）+ 圓規（畫弧）</span>
+          </a>
+        </div>
+        <div class="lf-arrow">→</div>
+        <div class="lf-node">
+          <a href="#sec0-compare">
+            <span class="node-num">比較線段長短</span>
+            <span class="node-title">兩種方法</span>
+            <span class="node-sub">線段疊合 ／ 圓規測量</span>
+          </a>
+        </div>
+        <div class="lf-arrow"></div>
+        <div class="lf-node" style="background:transparent;border:none;"></div>
+      </div>
+
+      <div style="text-align:center;font-size:20px;color:var(--ink3);">↓</div>
+
+      <!-- 行2：六大基本作圖 -->
+      <div class="lf-row">
+        <div class="lf-node">
+          <a href="#sec1">
+            <span class="node-num">作圖①</span>
+            <span class="node-title">等線段作圖</span>
+            <span class="node-sub">複製線段長度<br>線段的加減</span>
+          </a>
+        </div>
+        <div class="lf-arrow">→</div>
+        <div class="lf-node">
+          <a href="#sec2">
+            <span class="node-num">作圖②</span>
+            <span class="node-title">等角作圖</span>
+            <span class="node-sub">複製角的大小<br>角的加減</span>
+          </a>
+        </div>
+        <div class="lf-arrow">→</div>
+        <div class="lf-node">
+          <a href="#sec3">
+            <span class="node-num">作圖③</span>
+            <span class="node-title">中垂線作圖</span>
+            <span class="node-sub">利用菱形概念<br>找線段中點</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="text-align:center;font-size:20px;color:var(--ink3);">↓</div>
+
+      <div class="lf-row">
+        <div class="lf-node">
+          <a href="#sec4">
+            <span class="node-num">作圖④</span>
+            <span class="node-title">角平分線作圖</span>
+            <span class="node-sub">利用箏形概念<br>平分一個角</span>
+          </a>
+        </div>
+        <div class="lf-arrow">→</div>
+        <div class="lf-node">
+          <a href="#sec5">
+            <span class="node-num">作圖⑤</span>
+            <span class="node-title">過線上一點作垂線</span>
+            <span class="node-sub">利用等腰三角形<br>對稱軸垂直底邊</span>
+          </a>
+        </div>
+        <div class="lf-arrow">→</div>
+        <div class="lf-node">
+          <a href="#sec6">
+            <span class="node-num">作圖⑥</span>
+            <span class="node-title">過線外一點作垂線</span>
+            <span class="node-sub">利用箏形對角線<br>互相垂直</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 0: 尺規作圖的定義
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec0">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">前置</span> 尺規作圖的定義與工具</h2>
+
+    <div class="theorem">
+      <h4>什麼是尺規作圖？</h4>
+      <p>繪製幾何圖形時，<strong>只用直尺和圓規</strong>兩種工具，並規定：</p>
+      <span class="t-formula">圓規 → 只拿來畫弧（不量長度）<br>直尺 → 只用來畫直線（不使用刻度）</span>
+    </div>
+
+    <div class="tool-row">
+      <div class="tool-chip">
+        <span class="chip-icon">📏</span>
+        <div>
+          <strong>直尺</strong><br>
+          <span style="font-size:12px;color:var(--ink3);">用途：畫直線、連接兩點<br>限制：不使用刻度讀長度</span>
+        </div>
+      </div>
+      <div class="tool-chip">
+        <span class="chip-icon">🖊️</span>
+        <div>
+          <strong>圓規</strong><br>
+          <span style="font-size:12px;color:var(--ink3);">用途：畫弧、量取等長、轉移長度<br>限制：不當量角器使用</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-label">⚠️ 注意事項</div>
+      <h4>作圖時的規則</h4>
+      <ul>
+        <li>不能用直尺的刻度來量長度。</li>
+        <li>長度的量取只能靠圓規來轉移。</li>
+        <li>作圖時要保留作圖痕跡（弧線）不可擦除，這樣別人才看得出你的作法。</li>
+      </ul>
+    </div>
+
+    <!-- 比較線段 -->
+    <div class="sub-section" id="sec0-compare">
+      <h3 class="sub-title">比較兩線段長短的方法</h3>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px;">
+        <div class="construct-card">
+          <div class="construct-header">
+            <span class="construct-num">方法①</span>
+            <span class="construct-name">線段疊合</span>
+          </div>
+          <div class="construct-body">
+            <p style="font-size:14px; color:var(--ink2); margin-bottom:12px;">適用於<strong>可以搬移</strong>的線段。</p>
+            <div style="background:var(--bg2); border-radius:6px; padding:12px; text-align:center; margin-bottom:10px;">
+              <svg width="260" height="80" viewBox="0 0 260 80">
+                <!-- AB -->
+                <line x1="20" y1="25" x2="110" y2="25" stroke="#2d6a2d" stroke-width="2.5"/>
+                <circle cx="20" cy="25" r="3" fill="#2d6a2d"/>
+                <circle cx="110" cy="25" r="3" fill="#2d6a2d"/>
+                <text x="20" y="15" font-size="12" fill="#333">A</text>
+                <text x="107" y="15" font-size="12" fill="#333">B</text>
+                <!-- CD -->
+                <line x1="20" y1="55" x2="170" y2="55" stroke="#c0392b" stroke-width="2.5"/>
+                <circle cx="20" cy="55" r="3" fill="#c0392b"/>
+                <circle cx="170" cy="55" r="3" fill="#c0392b"/>
+                <text x="20" y="72" font-size="12" fill="#333">C</text>
+                <text x="167" y="72" font-size="12" fill="#333">D</text>
+                <!-- AB on CD -->
+                <text x="125" y="40" font-size="16" fill="#555">→</text>
+                <!-- overlay -->
+                <line x1="180" y1="40" x2="240" y2="40" stroke="#2d6a2d" stroke-width="2.5" stroke-dasharray="4,2" opacity=".7"/>
+                <text x="237" y="36" font-size="10" fill="#2d6a2d">B落在C~D之間</text>
+              </svg>
+            </div>
+            <div class="callout callout-img" style="margin:0; padding:10px 14px;">
+              <div class="callout-label">🖼️ 圖說</div>
+              <p style="font-size:13px;">將 AB 疊在 CD 上，使 A、C 重合。若 B 在 C 與 D 之間，則 AB &lt; CD。若 B 與 D 重合，則 AB = CD；若 D 在 AB 之間，則 AB &gt; CD。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="construct-card">
+          <div class="construct-header">
+            <span class="construct-num">方法②</span>
+            <span class="construct-name">圓規測量</span>
+          </div>
+          <div class="construct-body">
+            <p style="font-size:14px; color:var(--ink2); margin-bottom:12px;">適用於<strong>不能搬移</strong>的線段。</p>
+            <div style="background:var(--bg2); border-radius:6px; padding:12px; text-align:center; margin-bottom:10px;">
+              <svg width="260" height="80" viewBox="0 0 260 80">
+                <!-- AB -->
+                <line x1="20" y1="20" x2="100" y2="20" stroke="#2d6a2d" stroke-width="2.5"/>
+                <text x="17" y="13" font-size="11" fill="#333">A</text>
+                <text x="98" y="13" font-size="11" fill="#333">B</text>
+                <!-- CD -->
+                <line x1="20" y1="60" x2="180" y2="60" stroke="#c0392b" stroke-width="2.5"/>
+                <text x="17" y="75" font-size="11" fill="#333">C</text>
+                <text x="178" y="75" font-size="11" fill="#333">D</text>
+                <!-- arc from C -->
+                <path d="M20,60 a80,80 0 0,0 80,-40" fill="none" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <circle cx="100" cy="60" r="3" fill="#2980b9"/>
+                <text x="103" y="58" font-size="11" fill="#2980b9">弧交CD</text>
+                <text x="60" y="43" font-size="11" fill="#555">以C為圓心，</text>
+                <text x="60" y="55" font-size="11" fill="#555">AB為半徑</text>
+              </svg>
+            </div>
+            <div class="callout callout-img" style="margin:0; padding:10px 14px;">
+              <div class="callout-label">🖼️ 圖說</div>
+              <p style="font-size:13px;">以 C 點為圓心，AB 長為半徑畫弧。觀察弧與 CD 的交點位置：若弧交 CD 於兩端點之間，則 AB &lt; CD。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1: 等線段作圖
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec1">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖①</span> 等線段作圖</h2>
+
+    <div class="callout callout-key">
+      <div class="callout-label">⭐ 定義</div>
+      <h4>等線段作圖</h4>
+      <p>利用尺規<strong>複製線段的長度</strong>，作出一條與已知線段等長的線段，稱為<strong>等線段作圖</strong>。</p>
+      <span class="formula">核心動作：以某點為圓心，目標長度為半徑畫弧，弧與直線的交點即為等長端點。</span>
+    </div>
+
+    <!-- 例1 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 1</span>
+        <span class="construct-name">等線段作圖</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知 AB，畫出 CD，使得 CD = AB。
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>畫一直線 L，並在 L 上取一點 C。</p>
+            <div class="step-svg">
+              <svg width="160" height="50" viewBox="0 0 160 50">
+                <line x1="10" y1="35" x2="150" y2="35" stroke="#555" stroke-width="1.5"/>
+                <circle cx="45" cy="35" r="3" fill="#2d6a2d"/>
+                <text x="42" y="27" font-size="12" fill="#2d6a2d">C</text>
+                <text x="148" y="32" font-size="11" fill="#555">L</text>
+              </svg>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>以 C 點為圓心，AB 長為半徑畫弧，交直線 L 於 D 點，則 CD 即為所求。</p>
+            <div class="step-svg">
+              <svg width="160" height="65" viewBox="0 0 160 65">
+                <line x1="10" y1="50" x2="150" y2="50" stroke="#555" stroke-width="1.5"/>
+                <circle cx="30" cy="50" r="3" fill="#2d6a2d"/>
+                <text x="27" y="43" font-size="12" fill="#2d6a2d">C</text>
+                <path d="M30,50 a65,65 0 0,1 65,-50" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                <circle cx="95" cy="50" r="3" fill="#c0392b"/>
+                <text x="92" y="43" font-size="12" fill="#c0392b">D</text>
+                <line x1="30" y1="50" x2="95" y2="50" stroke="#2d6a2d" stroke-width="2.5"/>
+                <text x="148" y="48" font-size="11" fill="#555">L</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p><strong>步驟①</strong>在直線 L 上標記起點 C。<strong>步驟②</strong>圓規張開到 AB 的長度，以 C 為圓心畫弧，弧與直線 L 的交點就是 D，此時 CD 的長度恰好等於 AB。這就是「用圓規轉移長度」的核心概念。</p>
+        </div>
+
+        <button class="solution-toggle" onclick="toggleSolution(this)">
+          💡 延伸應用：兩線段的「和」怎麼作？（展開）
+          <span class="toggle-arrow">▾</span>
+        </button>
+        <div class="solution-body">
+          <div style="background:var(--bg2); border-radius:6px; padding:12px 15px; margin-bottom:12px; font-size:14px;">
+            <strong>目標（例題2）：</strong>已知兩線段長分別為 a、b，畫出 AB，使得 AB = a + b。
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">1</div>
+            <div class="sol-content">畫一直線 L，並在 L 上取一點 A。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">2</div>
+            <div class="sol-content">以 A 點為圓心，<span class="math">a</span> 為半徑畫弧，在 A 點<strong>右側</strong>交直線 L 於 P 點，此時 AP = a。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">3</div>
+            <div class="sol-content">以 P 點為圓心，<span class="math">b</span> 為半徑畫弧，在 P 點<strong>右側</strong>交直線 L 於 B 點，則 AB = a + b 即為所求。</div>
+          </div>
+          <div class="callout callout-warn" style="margin-top:10px;">
+            <div class="callout-label">💡 延伸：兩線段的「差」</div>
+            <p>若要作 a − b（a &gt; b）：先作 MQ = a，再以 Q 為圓心，b 為半徑在 Q 點<strong>左側</strong>交 MQ 於 N 點，則 MN = a − b 即為所求。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2: 等角作圖
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec2">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖②</span> 等角作圖</h2>
+
+    <div class="callout callout-key">
+      <div class="callout-label">⭐ 定義</div>
+      <h4>等角作圖</h4>
+      <p>利用尺規作圖<strong>複製角的大小</strong>，稱為<strong>等角作圖</strong>。</p>
+      <span class="formula">核心原理：若兩角的兩邊等長（OA=OB=PC=PD），且兩端點距離（AB=CD）也相等，則兩角相等。</span>
+    </div>
+
+    <div class="idea-box">
+      <div class="idea-label">💡 概念來源</div>
+      <p>把兩根等長的木條固定在某點，以此點為圓心旋轉其中一根，當 B 點離 A 點愈遠，所張開的角度也愈大。因此，<strong>角度的大小</strong>可以用「兩等長邊上端點之間的距離」來決定。</p>
+    </div>
+
+    <!-- 例3 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 3</span>
+        <span class="construct-name">等角作圖</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知 ∠A，畫出一角使它等於 ∠A。
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>畫一直線 L，並在 L 上取一點 S。</p>
+            <div class="step-svg">
+              <svg width="150" height="45" viewBox="0 0 150 45">
+                <line x1="10" y1="35" x2="140" y2="35" stroke="#555" stroke-width="1.5"/>
+                <circle cx="40" cy="35" r="3" fill="#2d6a2d"/>
+                <text x="37" y="28" font-size="12" fill="#2d6a2d">S</text>
+                <text x="138" y="32" font-size="11" fill="#555">L</text>
+              </svg>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>以 A 點為圓心，適當長為半徑畫弧，交 ∠A 兩邊於 B、C 兩點。再以 S 點為圓心，AB 長為半徑畫弧，交 L 於 T 點。</p>
+            <div class="step-svg">
+              <svg width="150" height="65" viewBox="0 0 150 65">
+                <line x1="30" y1="55" x2="60" y2="15" stroke="#555" stroke-width="1.5"/>
+                <line x1="30" y1="55" x2="130" y2="55" stroke="#555" stroke-width="1.5"/>
+                <path d="M30,55 a25,25 0 0,1 22,-38" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+                <circle cx="52" cy="17" r="3" fill="#c0392b"/>
+                <circle cx="55" cy="55" r="3" fill="#c0392b"/>
+                <text x="54" y="13" font-size="11" fill="#c0392b">B</text>
+                <text x="57" y="65" font-size="11" fill="#c0392b">C</text>
+                <text x="27" y="65" font-size="11" fill="#333">A</text>
+              </svg>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <p>以 T 點為圓心，BC 長為半徑畫弧，交步驟②中的弧於 R 點。</p>
+            <div class="step-svg">
+              <svg width="150" height="65" viewBox="0 0 150 65">
+                <line x1="10" y1="55" x2="140" y2="55" stroke="#555" stroke-width="1.5"/>
+                <circle cx="30" cy="55" r="3" fill="#2d6a2d"/>
+                <circle cx="80" cy="55" r="3" fill="#555"/>
+                <path d="M30,55 a50,50 0 0,1 50,-50" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <path d="M80,55 a30,30 0 0,1 -30,-25" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+                <circle cx="55" cy="15" r="3" fill="#c0392b"/>
+                <text x="52" y="11" font-size="11" fill="#c0392b">R</text>
+                <text x="27" y="65" font-size="11" fill="#2d6a2d">S</text>
+                <text x="77" y="65" font-size="11" fill="#555">T</text>
+              </svg>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">4</div>
+            <p>連接射線 SR，得到 ∠RST，則 ∠RST = ∠A 即為所求。</p>
+            <div class="step-svg">
+              <svg width="150" height="70" viewBox="0 0 150 70">
+                <line x1="10" y1="60" x2="140" y2="60" stroke="#555" stroke-width="1.5"/>
+                <line x1="30" y1="60" x2="60" y2="15" stroke="#2d6a2d" stroke-width="2"/>
+                <circle cx="30" cy="60" r="3" fill="#2d6a2d"/>
+                <circle cx="80" cy="60" r="3" fill="#555"/>
+                <circle cx="55" cy="17" r="3" fill="#c0392b"/>
+                <text x="52" y="13" font-size="11" fill="#c0392b">R</text>
+                <text x="27" y="68" font-size="11" fill="#2d6a2d">S</text>
+                <text x="77" y="68" font-size="11" fill="#555">T</text>
+                <path d="M45,60 a18,18 0 0,1 -12,-20" fill="rgba(45,106,45,.2)" stroke="#2d6a2d" stroke-width="1.5"/>
+                <text x="50" y="50" font-size="11" fill="#2d6a2d">= ∠A</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p><strong>步驟①</strong>在直線 L 上定出頂點 S。<strong>步驟②</strong>用圓規在原來的 ∠A 上截取弧，得到 B、C 兩點，再將相同半徑的弧畫在 S 上，得到 T 點——這樣保證了 AB = ST。<strong>步驟③</strong>以 T 為圓心、BC 長為半徑畫弧，得到交點 R，保證了 BC = TR。<strong>步驟④</strong>連接 SR，由於兩個角的兩邊等長且端點距離相等（AB = ST，BC = TR），故 ∠RST = ∠A。</p>
+        </div>
+
+        <button class="solution-toggle" onclick="toggleSolution(this)">
+          💡 延伸應用：兩角的「和」與「差」（展開）
+          <span class="toggle-arrow">▾</span>
+        </button>
+        <div class="solution-body">
+          <p style="font-weight:700; margin-bottom:10px; color:var(--ink);">【兩角的和：∠1 + ∠2】（例題4）</p>
+          <div class="sol-step">
+            <div class="sol-num">1</div>
+            <div class="sol-content">畫一直線，並在直線上取一點 O。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">2</div>
+            <div class="sol-content">量取 ∠1 的角度，作 <span class="math">∠POQ = ∠1</span>（等角作圖）。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">3</div>
+            <div class="sol-content">量取 ∠2 的角度，以 O 為頂點，OQ 為一邊，再作 <span class="math">∠QOR = ∠2</span>，且 P、R 在 OQ 兩側，則 <span class="math">∠POR = ∠1 + ∠2</span> 即為所求。</div>
+          </div>
+          <div style="height:12px;"></div>
+          <p style="font-weight:700; margin-bottom:10px; color:var(--ink);">【兩角的差：∠1 − ∠2（∠1 > ∠2）】</p>
+          <div class="sol-step">
+            <div class="sol-num">1</div>
+            <div class="sol-content">作 <span class="math">∠COE = ∠1</span>。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">2</div>
+            <div class="sol-content">作 <span class="math">∠EOD = ∠2</span>，且 C、D 在 OE 同側，則 <span class="math">∠COD = ∠1 − ∠2</span> 即為所求。</div>
+          </div>
+          <div class="callout callout-warn" style="margin-top:10px;">
+            <div class="callout-label">⚠️ 注意方向</div>
+            <p>「和」：P、R 在 OQ <strong>兩側</strong>（往外展開）；「差」：C、D 在 OE <strong>同側</strong>（往內縮合）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3: 中垂線作圖
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec3">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖③</span> 中垂線作圖</h2>
+
+    <div class="theorem">
+      <h4>什麼是中垂線？</h4>
+      <p>通過線段 AB 的<strong>中點 M</strong>，且與 AB <strong>垂直</strong>的直線 L，稱為 AB 的<strong>中垂線</strong>（又稱垂直平分線）。</p>
+      <span class="t-formula">中垂線 L 通過 AB 中點 M，且 L ⊥ AB</span>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-label">⭐ 定義</div>
+      <h4>中垂線作圖</h4>
+      <p>利用尺規作圖畫出一條線段的中垂線，稱為<strong>中垂線作圖</strong>。</p>
+    </div>
+
+    <!-- 例5 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 5</span>
+        <span class="construct-name">中垂線作圖</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知 AB，求作 AB 的中垂線。
+        </div>
+
+        <div class="idea-box">
+          <div class="idea-label">💡 作圖想法</div>
+          <p>菱形是線對稱圖形，菱形 APBQ 的兩條對角線 AB 與 PQ 互為對稱軸，且 AB 與 PQ <strong>互相垂直平分</strong>。<br>
+          因此，若能畫出一個以 AB 為對角線的菱形 APBQ，則另一條對角線 PQ 就會是 AB 的中垂線。</p>
+        </div>
+
+        <div style="margin:10px 0 6px; text-align:center;">
+          <svg width="180" height="140" viewBox="0 0 180 140">
+            <!-- 菱形 APBQ -->
+            <polygon points="90,10 160,70 90,130 20,70" fill="rgba(45,106,45,.08)" stroke="#2d6a2d" stroke-width="1.5"/>
+            <!-- 對角線 -->
+            <line x1="20" y1="70" x2="160" y2="70" stroke="#c0392b" stroke-width="2"/>
+            <line x1="90" y1="10" x2="90" y2="130" stroke="#2980b9" stroke-width="2"/>
+            <!-- 等長記號 -->
+            <line x1="52" y1="39" x2="56" y2="43" stroke="#555" stroke-width="1.5"/>
+            <line x1="49" y1="42" x2="53" y2="46" stroke="#555" stroke-width="1.5"/>
+            <line x1="127" y1="39" x2="123" y2="43" stroke="#555" stroke-width="1.5"/>
+            <line x1="130" y1="42" x2="126" y2="46" stroke="#555" stroke-width="1.5"/>
+            <line x1="52" y1="98" x2="56" y2="94" stroke="#555" stroke-width="1.5"/>
+            <line x1="49" y1="95" x2="53" y2="91" stroke="#555" stroke-width="1.5"/>
+            <line x1="127" y1="98" x2="123" y2="94" stroke="#555" stroke-width="1.5"/>
+            <line x1="130" y1="95" x2="126" y2="91" stroke="#555" stroke-width="1.5"/>
+            <!-- 直角記號 -->
+            <rect x="90" y="70" width="8" height="8" fill="none" stroke="#555" stroke-width="1.2"/>
+            <!-- Labels -->
+            <text x="85" y="7" font-size="12" fill="#333">P</text>
+            <text x="163" y="73" font-size="12" fill="#c0392b">B</text>
+            <text x="85" y="140" font-size="12" fill="#333">Q</text>
+            <text x="8" y="73" font-size="12" fill="#c0392b">A</text>
+            <text x="88" y="65" font-size="11" fill="#555">O</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="margin-bottom:16px;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>菱形 APBQ 中，AB 為水平對角線（紅色），PQ 為垂直對角線（藍色）。由菱形的線對稱性質可知，PQ 必定垂直平分 AB，亦即 PQ 是 AB 的中垂線。交點 O 就是 AB 的中點。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>分別以 A、B 為圓心，以<strong>大於 ½AB</strong> 的相同長度為半徑畫弧，設兩弧相交於 P、Q 兩點。</p>
+            <div class="step-svg">
+              <svg width="180" height="90" viewBox="0 0 180 90">
+                <line x1="20" y1="50" x2="160" y2="50" stroke="#555" stroke-width="1.5"/>
+                <circle cx="20" cy="50" r="3" fill="#c0392b"/>
+                <circle cx="160" cy="50" r="3" fill="#c0392b"/>
+                <path d="M20,50 a65,65 0 0,1 130,-10" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+                <path d="M160,50 a65,65 0 0,0 -130,-10" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+                <circle cx="90" cy="8" r="3" fill="#c0392b"/>
+                <text x="85" y="5" font-size="11" fill="#333">P</text>
+                <text x="17" y="43" font-size="12" fill="#c0392b">A</text>
+                <text x="158" y="43" font-size="12" fill="#c0392b">B</text>
+                <text x="85" y="82" font-size="11" fill="#555">（Q在下方同理）</text>
+              </svg>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>連接射線 PQ（直線），則 PQ 即為 AB 的中垂線，PQ 與 AB 的交點 O 就是 AB 的中點。</p>
+            <div class="step-svg">
+              <svg width="180" height="100" viewBox="0 0 180 100">
+                <line x1="20" y1="50" x2="160" y2="50" stroke="#c0392b" stroke-width="2"/>
+                <line x1="90" y1="5" x2="90" y2="95" stroke="#2980b9" stroke-width="2"/>
+                <circle cx="90" cy="5" r="3" fill="#2d6a2d"/>
+                <circle cx="90" cy="95" r="3" fill="#2d6a2d"/>
+                <circle cx="90" cy="50" r="3" fill="#555"/>
+                <circle cx="20" cy="50" r="3" fill="#c0392b"/>
+                <circle cx="160" cy="50" r="3" fill="#c0392b"/>
+                <rect x="90" y="50" width="7" height="7" fill="none" stroke="#555" stroke-width="1.2"/>
+                <text x="85" y="2" font-size="11" fill="#2d6a2d">P</text>
+                <text x="85" y="100" font-size="11" fill="#2d6a2d">Q</text>
+                <text x="93" y="48" font-size="11" fill="#555">O</text>
+                <text x="17" y="43" font-size="12" fill="#c0392b">A</text>
+                <text x="158" y="43" font-size="12" fill="#c0392b">B</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p><strong>步驟①</strong>以 A、B 為圓心，畫等長的弧（半徑必須大於 ½AB，否則兩弧不相交），弧在 AB 上下各交於一點 P、Q。<br>
+          <strong>步驟②</strong>連接 P 和 Q，直線 PQ 即為 AB 的中垂線。交點 O 是 AB 的中點，AO = OB，且 PQ ⊥ AB。<br>
+          <strong>為什麼半徑要大於 ½AB？</strong>若半徑不夠大，兩個弧就不會相交，就找不到 P 和 Q。</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-label">⚠️ 易錯提醒</div>
+          <p>「直線沒有中垂線，只有<strong>線段</strong>才能作中垂線。」這是因為直線無限延伸，沒有中點。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4: 角平分線作圖
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec4">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖④</span> 角平分線作圖</h2>
+
+    <div class="theorem">
+      <h4>什麼是角平分線？</h4>
+      <p>將一個角平分成兩個相等角的射線，稱為這個角的<strong>角平分線</strong>（又稱分角線）。</p>
+      <span class="t-formula">若 OC 為 ∠AOB 的角平分線，則 ∠AOC = ∠BOC = ½ ∠AOB</span>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-label">⭐ 定義</div>
+      <h4>角平分線作圖</h4>
+      <p>利用尺規作圖畫出一個角的角平分線，稱為<strong>角平分線作圖</strong>。</p>
+    </div>
+
+    <!-- 例6 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 6</span>
+        <span class="construct-name">角平分線作圖</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知 ∠P，畫出 ∠P 的角平分線。
+        </div>
+
+        <div class="idea-box">
+          <div class="idea-label">💡 作圖想法</div>
+          <p>箏形 APBQ 中，△PAB 與 △QAB 皆為等腰三角形，PQ 為其對稱軸。<br>
+          PQ 為 AB 的中垂線，也是 ∠APB 與 ∠AQB 的<strong>角平分線</strong>。<br>
+          因此，若能畫出一個 PA = PB、QA = QB 的箏形，對角線 PQ 就會平分 ∠APB。</p>
+        </div>
+
+        <div style="text-align:center; margin:10px 0;">
+          <svg width="180" height="160" viewBox="0 0 180 160">
+            <!-- 箏形 APBQ -->
+            <polygon points="90,10 140,90 90,150 40,90" fill="rgba(45,106,45,.07)" stroke="#555" stroke-width="1.2"/>
+            <!-- 對角線 PQ（角平分線） -->
+            <line x1="90" y1="10" x2="90" y2="150" stroke="#2d6a2d" stroke-width="2"/>
+            <!-- PA=PB等長記號 -->
+            <line x1="112" y1="48" x2="108" y2="52" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="68" y1="48" x2="72" y2="52" stroke="#c0392b" stroke-width="1.5"/>
+            <!-- QA=QB等長記號 -->
+            <line x1="112" y1="122" x2="108" y2="118" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="115" y1="119" x2="111" y2="115" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="68" y1="122" x2="72" y2="118" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="65" y1="119" x2="69" y2="115" stroke="#2980b9" stroke-width="1.5"/>
+            <!-- ∠APQ = ∠BPQ 弧 -->
+            <path d="M90,10 a30,30 0 0,1 20,25" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+            <path d="M90,10 a30,30 0 0,0 -20,25" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+            <!-- Labels -->
+            <text x="85" y="8" font-size="12" fill="#2d6a2d">P（頂點）</text>
+            <text x="143" y="93" font-size="12" fill="#555">B</text>
+            <text x="85" y="160" font-size="12" fill="#555">Q</text>
+            <text x="23" y="93" font-size="12" fill="#555">A</text>
+            <text x="78" y="80" font-size="11" fill="#2d6a2d">角平分線</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="margin-bottom:14px;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>箏形 APBQ 中，P 是 ∠APB 的頂點。由於 PA = PB（紅色等長）且 QA = QB（藍色等長），所以 P-Q 連線 是箏形的對稱軸，也就是 ∠APB 的<strong>角平分線</strong>。對角線 PQ 把 ∠APB 平分成兩個相等的角。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>以 P 點為圓心，適當長為半徑畫弧，交 ∠P 的兩邊於 A、B 兩點（使 PA = PB）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>分別以 A、B 為圓心，以大於 ½AB 的相同長度為半徑畫弧，兩弧相交於 Q 點（使 QA = QB）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <p>連接射線 PQ，則 PQ 即為 ∠P 的角平分線。此時 ∠APQ = ∠BPQ = ½∠P。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說（作圖步驟）</div>
+          <p><strong>步驟①</strong>以頂點 P 為圓心，畫出同半徑的弧，截 ∠P 兩邊於 A 和 B，確保 PA = PB。<strong>步驟②</strong>以 A、B 分別為圓心，畫等半徑的弧，使兩弧交於 Q 點，此時 QA = QB。<strong>步驟③</strong>連接 PQ，由於 PA = PB 且 QA = QB，四邊形 APBQ 形成箏形，PQ 即為 ∠P 的角平分線。</p>
+        </div>
+
+        <button class="solution-toggle" onclick="toggleSolution(this)">
+          💡 應用：利用角平分線作出 45° 角（展開）
+          <span class="toggle-arrow">▾</span>
+        </button>
+        <div class="solution-body">
+          <div style="background:var(--bg2); border-radius:6px; padding:12px 15px; margin-bottom:12px; font-size:14px;">
+            <strong>題目：</strong>已知 ∠ABC = 90°，利用角平分線作圖畫出 ∠1，使得 ∠1 = 45°。
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">1</div>
+            <div class="sol-content">以 B 點為圓心，適當長為半徑畫弧，交 ∠B 的兩邊於 P、Q 兩點。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">2</div>
+            <div class="sol-content">分別以 P、Q 為圓心，大於 ½PQ 的相同長度為半徑畫弧，兩弧相交於 R 點。</div>
+          </div>
+          <div class="sol-step">
+            <div class="sol-num">3</div>
+            <div class="sol-content">連接 BR，則 <span class="math">∠1 = ½ × ∠ABC = ½ × 90° = 45°</span>，即為所求。</div>
+          </div>
+          <div class="callout callout-tip" style="margin-top:10px;">
+            <div class="callout-label">💡 推廣思考</div>
+            <p>角平分線可以不斷細分角度：<br>
+            • 對 180° 作一次角平分 → 90°<br>
+            • 對 90° 再作一次角平分 → 45°<br>
+            • 對 45° 再作一次角平分 → 22.5°<br>
+            注意：150° 無法用三次角平分得到 50°（因 150 ÷ 2³ = 18.75°，不是 50°）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 5: 過線上一點作垂線
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec5">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖⑤</span> 過線上一點作垂線</h2>
+
+    <!-- 例7 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 7</span>
+        <span class="construct-name">過線上一點作垂線</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知直線 L 及線上一點 P，求作過 P 點且與 L 垂直的直線。
+        </div>
+
+        <div class="idea-box">
+          <div class="idea-label">💡 作圖想法</div>
+          <p>等腰三角形的對稱軸（從頂角到底邊中點）會<strong>垂直平分底邊</strong>。<br>
+          若能畫出一個等腰 △QAB，其中 A、B 兩點都在直線 L 上，且 P 為 AB 的中點，則 PQ ⊥ L。</p>
+        </div>
+
+        <div style="text-align:center; margin:10px 0;">
+          <svg width="280" height="140" viewBox="0 0 280 140">
+            <!-- L -->
+            <line x1="10" y1="100" x2="270" y2="100" stroke="#555" stroke-width="1.5"/>
+            <text x="265" y="98" font-size="12" fill="#555">L</text>
+            <!-- 等腰三角形 -->
+            <polygon points="140,15 60,100 220,100" fill="rgba(45,106,45,.08)" stroke="#2d6a2d" stroke-width="1.5"/>
+            <!-- 垂線 -->
+            <line x1="140" y1="15" x2="140" y2="100" stroke="#c0392b" stroke-width="2"/>
+            <!-- 等長記號 -->
+            <line x1="96" y1="58" x2="100" y2="54" stroke="#555" stroke-width="1.5"/>
+            <line x1="92" y1="55" x2="96" y2="51" stroke="#555" stroke-width="1.5"/>
+            <line x1="183" y1="58" x2="179" y2="54" stroke="#555" stroke-width="1.5"/>
+            <line x1="187" y1="55" x2="183" y2="51" stroke="#555" stroke-width="1.5"/>
+            <!-- 中點記號 -->
+            <line x1="136" y1="96" x2="136" y2="104" stroke="#555" stroke-width="1.5"/>
+            <line x1="144" y1="96" x2="144" y2="104" stroke="#555" stroke-width="1.5"/>
+            <!-- 直角 -->
+            <rect x="140" y="92" width="8" height="8" fill="none" stroke="#555" stroke-width="1.2"/>
+            <!-- Labels -->
+            <text x="136" y="12" font-size="12" fill="#333">Q</text>
+            <text x="53" y="115" font-size="12" fill="#c0392b">A</text>
+            <text x="217" y="115" font-size="12" fill="#c0392b">B</text>
+            <text x="133" y="118" font-size="12" fill="#333">P</text>
+            <text x="100" y="75" font-size="11" fill="#555">QA=QB</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="margin-bottom:14px;">
+          <div class="callout-label">🖼️ 圖說（想法示意）</div>
+          <p>等腰 △QAB 中，QA = QB（紅色等長標記），P 是 AB 的中點（雙短線標記）。等腰三角形的對稱軸從頂點 Q 垂直平分底邊 AB，故 QP ⊥ L，直線 QP 就是過 P 點且垂直於 L 的垂線。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>以 P 點為圓心，適當長為半徑畫弧，交直線 L 於 A、B 兩點（使 PA = PB，P 成為 AB 中點）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>分別以 A、B 為圓心，以大於 ½AB 的相同長度為半徑畫弧，兩弧交於 Q 點（使 QA = QB）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <p>連接射線 PQ（或直線 PQ），則 PQ 即為所求，PQ ⊥ L。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說（作圖步驟）</div>
+          <p><strong>步驟①</strong>以線上點 P 為圓心畫弧，弧交 L 於 A 和 B（保證 PA = PB，P 是 AB 的中點）。<strong>步驟②</strong>以 A、B 為圓心畫等半徑的弧，交於線上方的 Q 點（保證 QA = QB，△QAB 為等腰三角形）。<strong>步驟③</strong>連接 PQ，由等腰三角形的對稱性知 PQ ⊥ AB，即 PQ ⊥ L。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 6: 過線外一點作垂線
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec6">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">作圖⑥</span> 過線外一點作垂線</h2>
+
+    <!-- 例8 -->
+    <div class="construct-card">
+      <div class="construct-header">
+        <span class="construct-num">例題 8</span>
+        <span class="construct-name">過線外一點作垂線</span>
+      </div>
+      <div class="construct-body">
+        <div class="goal-box">
+          <strong>目標：</strong>已知直線 L 及線外一點 P，求作過 P 點且與 L 垂直的直線。
+        </div>
+
+        <div class="idea-box">
+          <div class="idea-label">💡 作圖想法</div>
+          <p>箏形的對角線會<strong>互相垂直</strong>。若能畫出一個箏形 APBQ，其中 A、B 兩點都在直線 L 上，則 PQ 就會通過 P 點且與 L 垂直。</p>
+        </div>
+
+        <div style="text-align:center; margin:10px 0;">
+          <svg width="280" height="160" viewBox="0 0 280 160">
+            <!-- L -->
+            <line x1="10" y1="100" x2="270" y2="100" stroke="#555" stroke-width="1.5"/>
+            <text x="265" y="98" font-size="12" fill="#555">L</text>
+            <!-- 箏形 APBQ -->
+            <polygon points="140,20 80,100 140,140 200,100" fill="rgba(45,106,45,.07)" stroke="#555" stroke-width="1.2"/>
+            <!-- 對角線 PQ（垂線） -->
+            <line x1="140" y1="20" x2="140" y2="140" stroke="#c0392b" stroke-width="2"/>
+            <!-- PA=PB等長 -->
+            <line x1="106" y1="59" x2="110" y2="55" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="170" y1="59" x2="166" y2="55" stroke="#c0392b" stroke-width="1.5"/>
+            <!-- QA=QB等長 -->
+            <line x1="106" y1="122" x2="110" y2="118" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="109" y1="119" x2="113" y2="115" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="170" y1="122" x2="166" y2="118" stroke="#2980b9" stroke-width="1.5"/>
+            <line x1="167" y1="119" x2="171" y2="115" stroke="#2980b9" stroke-width="1.5"/>
+            <!-- 直角 -->
+            <rect x="140" y="100" width="8" height="8" fill="none" stroke="#555" stroke-width="1.2"/>
+            <!-- Labels -->
+            <text x="135" y="17" font-size="12" fill="#c0392b">P（線外）</text>
+            <text x="73" y="115" font-size="12" fill="#555">A</text>
+            <text x="198" y="115" font-size="12" fill="#555">B</text>
+            <text x="135" y="152" font-size="12" fill="#555">Q</text>
+            <text x="115" y="98" font-size="11" fill="#555">H（垂足）</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="margin-bottom:14px;">
+          <div class="callout-label">🖼️ 圖說（想法示意）</div>
+          <p>箏形 APBQ 中，P 在直線 L 上方（線外），Q 在下方。PA = PB（紅色等長），QA = QB（藍色等長）。箏形的對角線 PQ 與 AB 互相垂直，且 PQ 通過 P 點，故 PQ 就是過 P 點垂直於 L 的直線，H 為垂足。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <p>以 P 點為圓心，適當長為半徑畫弧，交直線 L 於 A、B 兩點（使 PA = PB）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <p>分別以 A、B 為圓心，以大於 ½AB 的相同長度為半徑畫弧，兩弧交於 Q 點（Q 在 L 的另一側，使 QA = QB）。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <p>連接射線 PQ，則 PQ 即為所求，PQ ⊥ L，與 L 的交點 H 為垂足。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-img">
+          <div class="callout-label">🖼️ 圖說（作圖步驟）</div>
+          <p><strong>步驟①</strong>以線外點 P 為圓心畫弧，弧交直線 L 於 A 和 B（PA = PB）。<strong>步驟②</strong>以 A、B 為圓心，在直線 L 的另一側（P 的對側）畫等半徑弧，交於 Q 點（QA = QB）。<strong>步驟③</strong>連接 PQ，由箏形對角線垂直的性質，PQ ⊥ L。</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-label">⚠️ 與作圖⑤的比較</div>
+          <table class="compare-table" style="margin-top:8px;">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>過線上一點（作圖⑤）</th>
+                <th>過線外一點（作圖⑥）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>起始點位置</td>
+                <td>P 在直線 L 上</td>
+                <td>P 在直線 L 外</td>
+              </tr>
+              <tr>
+                <td>步驟①</td>
+                <td>以 P 為圓心，弧交 L 於 A、B</td>
+                <td>以 P 為圓心，弧交 L 於 A、B</td>
+              </tr>
+              <tr>
+                <td>步驟②</td>
+                <td>以 A、B 為圓心，弧交於 Q（L 上方）</td>
+                <td>以 A、B 為圓心，弧交於 Q（L 另側）</td>
+              </tr>
+              <tr>
+                <td>幾何根據</td>
+                <td>等腰三角形對稱軸⊥底邊</td>
+                <td>箏形對角線互相垂直</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SUMMARY
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="summary">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num" style="background:var(--gold);">★</span> 重點回顧 3-2</h2>
+
+    <div class="callout callout-key" style="margin-bottom:20px;">
+      <div class="callout-label">⭐ 最核心的概念</div>
+      <h4>尺規作圖 = 只用直尺（畫線）＋圓規（畫弧），不用刻度</h4>
+      <p>六大基本作圖都是由「複製長度」和「複製角度」兩個核心動作組合而成。</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>① 等線段作圖</h4>
+        <p>以端點為圓心，目標線段長為半徑畫弧，弧與直線的交點即為等長端點。<br>應用：線段的加法與減法。</p>
+      </div>
+      <div class="summary-card orange">
+        <h4>② 等角作圖</h4>
+        <p>截取等長的弧（AB = CD），確保兩角的張開程度相同，即可複製角度。<br>應用：角的加法與減法。</p>
+      </div>
+      <div class="summary-card blue">
+        <h4>③ 中垂線作圖</h4>
+        <p>以兩端點為圓心，畫等半徑的弧（半徑 &gt; ½AB），兩弧的兩交點連線即為中垂線。<br>幾何根據：菱形的對角線互相垂直平分。</p>
+      </div>
+      <div class="summary-card red">
+        <h4>④ 角平分線作圖</h4>
+        <p>以頂點截等長後，再從截得的兩點畫等半徑的弧，找到第三點後連線即為角平分線。<br>幾何根據：箏形對角線平分頂角。</p>
+      </div>
+      <div class="summary-card">
+        <h4>⑤ 過線上一點作垂線</h4>
+        <p>以線上點為圓心截出 AB，再以 A、B 畫等半徑弧找 Q，連 PQ 即為垂線。<br>幾何根據：等腰三角形對稱軸 ⊥ 底邊。</p>
+      </div>
+      <div class="summary-card orange">
+        <h4>⑥ 過線外一點作垂線</h4>
+        <p>以線外點為圓心截出 AB，再以 A、B 在另一側畫等半徑弧找 Q，連 PQ 即為垂線。<br>幾何根據：箏形對角線互相垂直。</p>
+      </div>
+    </div>
+
+    <!-- 比較表 -->
+    <h3 style="font-family:'Noto Serif TC',serif; font-size:17px; font-weight:700; margin:24px 0 12px; color:var(--ink);">六大作圖共同步驟模式</h3>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>作圖類型</th>
+          <th>第一步（起始）</th>
+          <th>第二步（畫弧）</th>
+          <th>第三步（完成）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>等線段</td>
+          <td>畫直線 L，取起點</td>
+          <td>以起點為圓心，目標長為半徑</td>
+          <td>弧與 L 的交點即為終點</td>
+        </tr>
+        <tr>
+          <td>等角</td>
+          <td>畫直線 L，取頂點 S</td>
+          <td>複製弧長 AB，再複製弦長 BC</td>
+          <td>連接射線 SR</td>
+        </tr>
+        <tr>
+          <td>中垂線</td>
+          <td>以 A 為圓心，r &gt; ½AB</td>
+          <td>以 B 同半徑畫弧，交於 P、Q</td>
+          <td>連接 PQ</td>
+        </tr>
+        <tr>
+          <td>角平分線</td>
+          <td>以頂點截 A、B 兩點</td>
+          <td>以 A、B 同半徑畫弧，交於 Q</td>
+          <td>連接頂點與 Q</td>
+        </tr>
+        <tr>
+          <td>線上垂線</td>
+          <td>以 P 截出 A、B（PA=PB）</td>
+          <td>以 A、B 同半徑畫弧，交於 Q</td>
+          <td>連接 PQ</td>
+        </tr>
+        <tr>
+          <td>線外垂線</td>
+          <td>以 P 截出 A、B（PA=PB）</td>
+          <td>以 A、B 同半徑畫弧，另側交 Q</td>
+          <td>連接 PQ</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn" style="margin-top:20px;">
+      <div class="callout-label">⚠️ 常見錯誤與易混淆點</div>
+      <ul>
+        <li>中垂線與角平分線的弧半徑，<strong>必須大於½</strong>，否則兩弧不相交，找不到交點。</li>
+        <li>等角作圖中，步驟①的半徑（弧長）和步驟②的半徑（弦長）是<strong>不同的長度</strong>，不要混淆。</li>
+        <li>「直線沒有中垂線」——只有<strong>線段</strong>才能作中垂線（因為直線沒有中點）。</li>
+        <li>「PQ 是 AB 的中垂線」≠「AB 是 PQ 的中垂線」——兩者的條件不同，不可互換。</li>
+        <li>角平分線作圖得到的角是原角的<strong>一半</strong>，連續作兩次得到四分之一，三次得到八分之一，不能整除時無法整除的角度。</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer style="background:var(--ink); color:rgba(240,244,240,.45); text-align:center; padding:26px 20px; font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:.05em;">
+  國中數學 二下 第三章 3-2 尺規作圖 ／ 學習整理 ／ 如有疑問請詢問老師
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('show');
+}
+</script>
+</body>
+</html>

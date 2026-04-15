@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學 3-1｜內角與外角 學習整理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #edeae0;
+    --ink: #1a1612;
+    --ink2: #3d352c;
+    --ink3: #6b5f52;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --accent3: #2980b9;
+    --accent4: #27ae60;
+    --gold: #b8860b;
+    --teal: #16a085;
+    --card: #faf8f4;
+    --border: #d4cdc3;
+    --shadow: rgba(26,22,18,0.12);
+    --callout-key: #fef9e7;
+    --callout-key-border: #f1c40f;
+    --callout-tip: #eaf6fb;
+    --callout-tip-border: #3498db;
+    --callout-img: #f0faf0;
+    --callout-img-border: #27ae60;
+    --callout-warn: #fef5e7;
+    --callout-warn-border: #e67e22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: #f5f2eb;
+    padding: 56px 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 24px,
+      rgba(255,255,255,0.03) 24px,
+      rgba(255,255,255,0.03) 25px
+    );
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .25em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    position: relative;
+  }
+  .header-title span {
+    color: var(--accent2);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(245,242,235,0.55);
+    margin-top: 14px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    letter-spacing: .05em;
+  }
+  .chapter-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    letter-spacing: .1em;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── TOC MAP ── */
+  .toc-section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 40px 40px;
+    margin: 40px 0 48px;
+    box-shadow: 0 4px 24px var(--shadow);
+  }
+  .toc-section h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toc-section h2 .icon { font-size: 22px; }
+
+  .logic-map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .lm-node {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+    transition: all .2s;
+  }
+  .lm-node:hover { border-color: var(--accent); box-shadow: 0 2px 12px var(--shadow); }
+  .lm-node a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .lm-node a:hover { color: var(--accent); }
+  .lm-node .node-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink3);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .lm-node .node-title {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .lm-node .node-sub {
+    font-size: 11px;
+    color: var(--ink3);
+    display: block;
+  }
+  .lm-center {
+    grid-column: 2;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .lm-center a { color: #f5f2eb; }
+  .lm-center .node-num, .lm-center .node-sub { color: rgba(245,242,235,.55); }
+  .lm-center .node-title { font-size: 17px; }
+
+  .lm-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--ink3);
+    grid-column: 1 / -1;
+    margin: -4px 0;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--ink);
+    padding: 28px 0 16px;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .sec-num {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .sub-section {
+    margin-bottom: 36px;
+  }
+  .sub-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink2);
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent2);
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-left: 5px solid;
+    position: relative;
+  }
+  .callout-key {
+    background: var(--callout-key);
+    border-color: var(--callout-key-border);
+  }
+  .callout-tip {
+    background: var(--callout-tip);
+    border-color: var(--callout-tip-border);
+  }
+  .callout-img {
+    background: var(--callout-img);
+    border-color: var(--callout-img-border);
+  }
+  .callout-warn {
+    background: var(--callout-warn);
+    border-color: var(--callout-warn-border);
+  }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .callout-key .callout-label { color: var(--gold); }
+  .callout-tip .callout-label { color: var(--accent3); }
+  .callout-img .callout-label { color: var(--accent4); }
+  .callout-warn .callout-label { color: var(--accent2); }
+  .callout h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .callout p, .callout ul { font-size: 15px; color: var(--ink2); }
+  .callout .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,.06);
+    padding: 8px 14px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--ink);
+    display: inline-block;
+  }
+  .callout ul { padding-left: 18px; }
+  .callout ul li { margin-bottom: 4px; }
+
+  /* ── ANGLE TABLE ── */
+  .angle-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .angle-table th {
+    background: var(--ink);
+    color: #f5f2eb;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 600;
+    padding: 11px 16px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: .05em;
+  }
+  .angle-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink2);
+  }
+  .angle-table tr:last-child td { border-bottom: none; }
+  .angle-table tr:hover td { background: var(--bg2); }
+  .angle-svg { margin: 6px auto; display: block; }
+
+  /* ── POLYGON TABLE ── */
+  .polygon-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .polygon-table th {
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .polygon-table td {
+    padding: 11px 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink2);
+  }
+  .polygon-table .highlight-cell {
+    background: #e8f8f5;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* ── EXAMPLE CARD ── */
+  .example-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .example-header {
+    background: var(--ink2);
+    color: #f5f2eb;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .example-num {
+    background: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .example-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .example-body {
+    padding: 20px 24px;
+  }
+  .example-q {
+    background: var(--bg2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  /* ── COLLAPSIBLE SOLUTION ── */
+  .solution-toggle {
+    width: 100%;
+    background: none;
+    border: 1.5px solid var(--accent3);
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .2s;
+  }
+  .solution-toggle:hover {
+    background: var(--callout-tip);
+  }
+  .solution-toggle .toggle-arrow {
+    margin-left: auto;
+    transition: transform .25s;
+    font-size: 18px;
+  }
+  .solution-toggle.open .toggle-arrow { transform: rotate(180deg); }
+  .solution-toggle.open {
+    background: var(--callout-tip);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .solution-body {
+    display: none;
+    border: 1.5px solid var(--accent3);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 18px 22px;
+    background: var(--callout-tip);
+  }
+  .solution-body.show { display: block; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent3);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { font-size: 14.5px; color: var(--ink2); line-height: 1.85; }
+  .step-content .math {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(41,128,185,.1);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 13.5px;
+    color: var(--accent3);
+  }
+  .step-content strong { color: var(--accent); }
+  .answer-box {
+    background: var(--ink);
+    color: #f5f2eb;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── SVG DIAGRAMS ── */
+  .diagram-wrap {
+    margin: 20px 0;
+  }
+  .diagram-box {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .diagram-box svg { max-width: 100%; height: auto; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: var(--ink);
+    color: #f5f2eb;
+    border-radius: 8px;
+    padding: 20px 26px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .formula-box .fb-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .formula-box .fb-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: #f5f2eb;
+    font-weight: 600;
+  }
+  .formula-box .fb-note {
+    font-size: 13px;
+    color: rgba(245,242,235,.6);
+    margin-top: 4px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 36px 0;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    border-top: 3px solid var(--accent);
+  }
+  .summary-card h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .summary-card p { font-size: 13.5px; color: var(--ink2); line-height: 1.75; }
+  .summary-card .sc-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    display: block;
+    margin-top: 6px;
+    background: var(--bg2);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .summary-card.teal { border-top-color: var(--teal); }
+  .summary-card.teal .sc-formula { color: var(--teal); }
+  .summary-card.blue { border-top-color: var(--accent3); }
+  .summary-card.blue .sc-formula { color: var(--accent3); }
+  .summary-card.green { border-top-color: var(--accent4); }
+  .summary-card.green .sc-formula { color: var(--accent4); }
+
+  /* ── BACK TO TOP ── */
+  .back-to-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--ink3);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    transition: all .2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .back-to-map:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── THEOREM BOX ── */
+  .theorem {
+    background: linear-gradient(135deg, #fdf2e9 0%, #fef9e7 100%);
+    border: 2px solid var(--accent2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 18px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .theorem::before {
+    content: '定理';
+    position: absolute;
+    top: -1px; right: 16px;
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px 3px;
+    border-radius: 0 0 6px 6px;
+    letter-spacing: .1em;
+  }
+  .theorem h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .theorem p { font-size: 15px; color: var(--ink2); }
+  .theorem .t-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--accent2);
+    font-weight: 600;
+    display: block;
+    margin-top: 8px;
+    background: rgba(230,126,34,.08);
+    padding: 8px 14px;
+    border-radius: 5px;
+  }
+
+  /* responsive */
+  @media (max-width: 620px) {
+    .logic-map { grid-template-columns: 1fr; }
+    .lm-center { grid-column: 1; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .site-header { padding: 36px 20px 30px; }
+    .toc-section, .page-wrap { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="page-wrap" style="padding-bottom:0; max-width:900px;">
+    <div class="header-label">國中數學 二年級下學期 第三章</div>
+    <div class="chapter-badge">Chapter 3-1</div>
+    <h1 class="header-title">內角與<span>外角</span></h1>
+    <p class="header-sub">Interior Angles &amp; Exterior Angles ／ 三角形的基本性質</p>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- TOC / LOGIC MAP -->
+  <section class="toc-section" id="toc">
+    <h2><span class="icon">🗺️</span>學習架構與內容邏輯圖</h2>
+    <div class="logic-map">
+      <div class="lm-node">
+        <a href="#sec1">
+          <span class="node-num">1-①</span>
+          <span class="node-title">角的種類</span>
+          <span class="node-sub">銳角・直角・鈍角・平角・周角</span>
+        </a>
+      </div>
+      <div class="lm-node lm-center">
+        <a href="#sec1">
+          <span class="node-num">第一節</span>
+          <span class="node-title">角的基本概念</span>
+          <span class="node-sub">互補・互餘・對頂角</span>
+        </a>
+      </div>
+      <div class="lm-node">
+        <a href="#sec1-complement">
+          <span class="node-num">1-②</span>
+          <span class="node-title">互補與互餘</span>
+          <span class="node-sub">兩角之和 = 180° 或 90°</span>
+        </a>
+      </div>
+
+      <div class="lm-arrow">↓</div>
+
+      <div class="lm-node">
+        <a href="#sec1-vertical">
+          <span class="node-num">1-③</span>
+          <span class="node-title">對頂角相等</span>
+          <span class="node-sub">兩直線相交，對頂角相等</span>
+        </a>
+      </div>
+      <div class="lm-node lm-center">
+        <a href="#sec2">
+          <span class="node-num">第二節</span>
+          <span class="node-title">三角形內角與外角</span>
+          <span class="node-sub">內角和・外角和・外角定理</span>
+        </a>
+      </div>
+      <div class="lm-node">
+        <a href="#sec2-interior">
+          <span class="node-num">2-①</span>
+          <span class="node-title">三角形內角和</span>
+          <span class="node-sub">∠A+∠B+∠C = 180°</span>
+        </a>
+      </div>
+
+      <div class="lm-arrow">↓</div>
+
+      <div class="lm-node">
+        <a href="#sec2-exterior">
+          <span class="node-num">2-②</span>
+          <span class="node-title">三角形外角和</span>
+          <span class="node-sub">一組外角和 = 360°</span>
+        </a>
+      </div>
+      <div class="lm-node lm-center">
+        <a href="#sec3">
+          <span class="node-num">第三節</span>
+          <span class="node-title">多邊形內角與外角</span>
+          <span class="node-sub">n邊形・正n邊形公式</span>
+        </a>
+      </div>
+      <div class="lm-node">
+        <a href="#sec2-theorem">
+          <span class="node-num">2-③</span>
+          <span class="node-title">三角形外角定理</span>
+          <span class="node-sub">外角 = 兩內對角之和</span>
+        </a>
+      </div>
+
+      <div class="lm-arrow">↓</div>
+
+      <div class="lm-node">
+        <a href="#sec3-polygon">
+          <span class="node-num">3-①</span>
+          <span class="node-title">n邊形內角和</span>
+          <span class="node-sub">(n-2)×180°</span>
+        </a>
+      </div>
+      <div class="lm-node lm-center">
+        <a href="#sec3-regular">
+          <span class="node-num">3-②</span>
+          <span class="node-title">正n邊形</span>
+          <span class="node-sub">每個內角・每個外角的度數</span>
+        </a>
+      </div>
+      <div class="lm-node">
+        <a href="#summary">
+          <span class="node-num">★</span>
+          <span class="node-title">重點總整理</span>
+          <span class="node-sub">所有公式一覽</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1: 角
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec1">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">1</span> 角的基本概念</h2>
+
+    <!-- 角的種類 -->
+    <div class="sub-section">
+      <h3 class="sub-title" id="sec1-angles">① 角的種類</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:16px;">
+        依照角的<strong>度數大小</strong>，可以將角分成以下五種類型：
+      </p>
+
+      <table class="angle-table">
+        <thead>
+          <tr>
+            <th>名稱</th>
+            <th>圖示</th>
+            <th>角度範圍</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>銳角</strong></td>
+            <td>
+              <svg width="60" height="50" class="angle-svg">
+                <line x1="10" y1="40" x2="55" y2="40" stroke="#c0392b" stroke-width="2"/>
+                <line x1="10" y1="40" x2="40" y2="10" stroke="#c0392b" stroke-width="2"/>
+                <path d="M20,40 A12,12 0 0,0 17.5,30" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+              </svg>
+            </td>
+            <td><code>0° &lt; ∠A &lt; 90°</code></td>
+            <td>小於直角</td>
+          </tr>
+          <tr>
+            <td><strong>直角</strong></td>
+            <td>
+              <svg width="60" height="50" class="angle-svg">
+                <line x1="10" y1="40" x2="55" y2="40" stroke="#2980b9" stroke-width="2"/>
+                <line x1="10" y1="40" x2="10" y2="10" stroke="#2980b9" stroke-width="2"/>
+                <rect x="10" y="30" width="10" height="10" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+              </svg>
+            </td>
+            <td><code>∠A = 90°</code></td>
+            <td>精確 90°</td>
+          </tr>
+          <tr>
+            <td><strong>鈍角</strong></td>
+            <td>
+              <svg width="70" height="50" class="angle-svg">
+                <line x1="10" y1="38" x2="65" y2="38" stroke="#27ae60" stroke-width="2"/>
+                <line x1="10" y1="38" x2="28" y2="12" stroke="#27ae60" stroke-width="2"/>
+                <path d="M28,38 A20,20 0 0,0 20.5,22" fill="none" stroke="#27ae60" stroke-width="1.5"/>
+              </svg>
+            </td>
+            <td><code>90° &lt; ∠A &lt; 180°</code></td>
+            <td>介於直角與平角之間</td>
+          </tr>
+          <tr>
+            <td><strong>平角</strong></td>
+            <td>
+              <svg width="70" height="40" class="angle-svg">
+                <line x1="5" y1="25" x2="65" y2="25" stroke="#e67e22" stroke-width="2"/>
+                <circle cx="35" cy="25" r="3" fill="#e67e22"/>
+                <path d="M20,25 A15,15 0 0,0 50,25" fill="none" stroke="#e67e22" stroke-width="1.5"/>
+              </svg>
+            </td>
+            <td><code>∠A = 180°</code></td>
+            <td>形成一直線</td>
+          </tr>
+          <tr>
+            <td><strong>周角</strong></td>
+            <td>
+              <svg width="50" height="50" class="angle-svg">
+                <circle cx="25" cy="25" r="14" fill="none" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <line x1="25" y1="25" x2="39" y2="25" stroke="#8e44ad" stroke-width="2"/>
+                <circle cx="25" cy="25" r="3" fill="#8e44ad"/>
+              </svg>
+            </td>
+            <td><code>∠A = 360°</code></td>
+            <td>旋轉一整圈</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 互補與互餘 -->
+    <div class="sub-section" id="sec1-complement">
+      <h3 class="sub-title">② 互補與互餘</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:16px;">
+        利用長方形折紙的操作，我們可以觀察到兩角之間的特別關係：
+      </p>
+
+      <div class="callout callout-key">
+        <div class="callout-label">⭐ 核心定義</div>
+        <h4>互補（Supplementary Angles）</h4>
+        <p>若兩個角的度數之和等於 180°，則稱這兩個角<strong>互為補角</strong>，簡稱<strong>互補</strong>。</p>
+        <span class="formula">∠A + ∠B = 180°　⟹　∠A 與 ∠B 互補</span>
+      </div>
+
+      <div class="callout callout-key">
+        <div class="callout-label">⭐ 核心定義</div>
+        <h4>互餘（Complementary Angles）</h4>
+        <p>若兩個角的度數之和等於 90°，則稱這兩個角<strong>互為餘角</strong>，簡稱<strong>互餘</strong>。</p>
+        <span class="formula">∠A + ∠B = 90°　⟹　∠A 與 ∠B 互餘</span>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="420" height="130" viewBox="0 0 420 130">
+            <!-- 互補示意 -->
+            <text x="15" y="18" font-size="13" fill="#555" font-family="Noto Sans TC">【互補示意】∠A + ∠B = 180°</text>
+            <line x1="20" y1="80" x2="180" y2="80" stroke="#333" stroke-width="2"/>
+            <line x1="100" y1="80" x2="65" y2="35" stroke="#c0392b" stroke-width="2"/>
+            <path d="M115,80 A16,16 0 0,0 105.5,63" fill="rgba(192,57,43,.2)" stroke="#c0392b" stroke-width="1.5"/>
+            <path d="M85,80 A16,16 0 0,1 93,65" fill="rgba(41,128,185,.2)" stroke="#2980b9" stroke-width="1.5"/>
+            <text x="110" y="73" font-size="12" fill="#c0392b">130°</text>
+            <text x="62" y="78" font-size="12" fill="#2980b9">50°</text>
+            <text x="85" y="105" font-size="11" fill="#777" font-family="JetBrains Mono">130° + 50° = 180°</text>
+
+            <!-- 互餘示意 -->
+            <text x="240" y="18" font-size="13" fill="#555" font-family="Noto Sans TC">【互餘示意】∠C + ∠D = 90°</text>
+            <line x1="245" y1="90" x2="400" y2="90" stroke="#333" stroke-width="2"/>
+            <line x1="310" y1="90" x2="310" y2="30" stroke="#333" stroke-width="2"/>
+            <line x1="310" y1="90" x2="355" y2="55" stroke="#27ae60" stroke-width="2"/>
+            <path d="M325,90 A16,16 0 0,0 322,74" fill="rgba(39,174,96,.2)" stroke="#27ae60" stroke-width="1.5"/>
+            <path d="M310,74 A16,16 0 0,1 322,72" fill="rgba(230,126,34,.2)" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="326" y="82" font-size="12" fill="#27ae60">40°</text>
+            <text x="293" y="70" font-size="12" fill="#e67e22">50°</text>
+            <text x="252" y="118" font-size="11" fill="#777" font-family="JetBrains Mono">40° + 50° = 90°</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>左圖：兩條射線從同一點出發，形成 130° 與 50° 兩個角，和為 180°，為<strong>互補</strong>關係。右圖：從直角（90°）出發，用另一條射線將直角分成 40° 與 50° 兩個角，和為 90°，為<strong>互餘</strong>關係。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-label">⚠️ 重要推論</div>
+        <h4>等角的餘角相等；等角的補角也相等</h4>
+        <p>若 ∠A = ∠B，則它們的餘角相等，補角也相等。這是做計算時常用的推論。</p>
+      </div>
+
+      <!-- 例1 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 1</span>
+          <span class="example-name">補角與餘角的計算</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            已知 ∠A = 125°，∠B 與 ∠A 互補，且 ∠B 與 ∠C 互餘，求 ∠B、∠C 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>找 ∠B：</strong>∠B 與 ∠A 互補，代入互補定義<br>
+                <span class="math">∠A + ∠B = 180°</span><br>
+                <span class="math">125° + ∠B = 180°</span><br>
+                <span class="math">∠B = 180° − 125° = 55°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>找 ∠C：</strong>∠B 與 ∠C 互餘，代入互餘定義<br>
+                <span class="math">∠B + ∠C = 90°</span><br>
+                <span class="math">55° + ∠C = 90°</span><br>
+                <span class="math">∠C = 90° − 55° = 35°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：∠B = 55°，∠C = 35°</div>
+            <div style="margin-top:12px; font-size:13px; color:var(--ink3);">
+              💡 解題技巧：看到「互補」就寫 = 180°；看到「互餘」就寫 = 90°，再移項求解。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 對頂角 -->
+    <div class="sub-section" id="sec1-vertical">
+      <h3 class="sub-title">③ 對頂角相等</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        兩條直線相交於一點時，會形成四個角。其中<strong>不相鄰</strong>的兩個角，稱為一組<strong>對頂角</strong>。
+      </p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="300" height="200" viewBox="0 0 300 200">
+            <line x1="30" y1="170" x2="270" y2="30" stroke="#c0392b" stroke-width="2.5"/>
+            <line x1="30" y1="30" x2="270" y2="170" stroke="#2980b9" stroke-width="2.5"/>
+            <!-- 4 angles -->
+            <path d="M150,100 L165,90 A20,20 0 0,0 162,113 Z" fill="rgba(192,57,43,.25)"/>
+            <path d="M150,100 L135,110 A20,20 0 0,0 138,87 Z" fill="rgba(192,57,43,.25)"/>
+            <path d="M150,100 L165,110 A20,20 0 0,1 162,87 Z" fill="rgba(41,128,185,.25)"/>
+            <path d="M150,100 L135,90 A20,20 0 0,1 138,113 Z" fill="rgba(41,128,185,.25)"/>
+            <!-- Labels -->
+            <text x="163" y="97" font-size="15" fill="#c0392b" font-weight="bold">1</text>
+            <text x="127" y="115" font-size="15" fill="#c0392b" font-weight="bold">3</text>
+            <text x="163" y="118" font-size="15" fill="#2980b9" font-weight="bold">2</text>
+            <text x="127" y="97" font-size="15" fill="#2980b9" font-weight="bold">4</text>
+            <!-- line labels -->
+            <text x="250" y="25" font-size="13" fill="#c0392b">L</text>
+            <text x="250" y="175" font-size="13" fill="#2980b9">M</text>
+            <text x="25" y="25" font-size="13" fill="#2980b9">M</text>
+            <text x="25" y="175" font-size="13" fill="#c0392b">L</text>
+            <!-- equal marks -->
+            <text x="90" y="155" font-size="12" fill="#555">∠1 = ∠3（對頂角）</text>
+            <text x="90" y="173" font-size="12" fill="#555">∠2 = ∠4（對頂角）</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>直線 L 與直線 M 相交於一點，形成四個角 ∠1、∠2、∠3、∠4。<br>
+          紅色的 ∠1 與 ∠3 為一組<strong>對頂角</strong>；藍色的 ∠2 與 ∠4 為另一組<strong>對頂角</strong>。<br>
+          由於 ∠1 + ∠2 = 180° 且 ∠2 + ∠3 = 180°，可推得 ∠1 = ∠3。同理 ∠2 = ∠4。</p>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <h4>對頂角相等</h4>
+        <p>兩直線相交於一點時，所形成的<strong>兩組對頂角分別相等</strong>。</p>
+        <span class="t-formula">∠1 = ∠3　　∠2 = ∠4</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2: 三角形的內角與外角
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec2">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">2</span> 三角形的內角與外角</h2>
+
+    <!-- 內角和 -->
+    <div class="sub-section" id="sec2-interior">
+      <h3 class="sub-title">① 三角形的內角和</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        將三角形的三個角剪下後拼在一起，可以拼成一個<strong>平角（180°）</strong>，這說明：
+      </p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="380" height="180" viewBox="0 0 380 180">
+            <!-- 三角形 -->
+            <polygon points="100,30 30,150 170,150" fill="rgba(52,152,219,.15)" stroke="#2980b9" stroke-width="2"/>
+            <!-- 角標 -->
+            <path d="M100,30 L88,52 A18,18 0 0,0 112,52 Z" fill="rgba(192,57,43,.35)"/>
+            <path d="M30,150 L52,150 A18,18 0 0,0 45,133 Z" fill="rgba(39,174,96,.35)"/>
+            <path d="M170,150 L148,150 A18,18 0 0,1 155,133 Z" fill="rgba(230,126,34,.35)"/>
+            <text x="95" y="28" font-size="13" fill="#c0392b" font-weight="bold">∠A</text>
+            <text x="18" y="165" font-size="13" fill="#27ae60" font-weight="bold">∠B</text>
+            <text x="158" y="165" font-size="13" fill="#e67e22" font-weight="bold">∠C</text>
+            <!-- 箭頭 -->
+            <text x="195" y="95" font-size="24" fill="#555">→</text>
+            <!-- 拼合後的平角 -->
+            <line x1="220" y1="140" x2="370" y2="140" stroke="#333" stroke-width="2"/>
+            <path d="M295,140 L268,140 A28,28 0 0,0 281,115 Z" fill="rgba(192,57,43,.35)"/>
+            <path d="M295,140 L310,140 A28,28 0 0,0 304.5,115 Z" fill="rgba(230,126,34,.35)"/>
+            <path d="M295,140 L283,115 A28,28 0 0,0 305,115 Z" fill="rgba(39,174,96,.35)"/>
+            <text x="265" y="108" font-size="12" fill="#c0392b">∠A</text>
+            <text x="290" y="108" font-size="12" fill="#27ae60">∠B</text>
+            <text x="308" y="120" font-size="12" fill="#e67e22">∠C</text>
+            <text x="235" y="165" font-size="12" fill="#555">三角形三個角拼成平角</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>將三角形的三個內角（紅色∠A、綠色∠B、橘色∠C）分別剪下後，拼排在一條直線上。可以發現三個角剛好能拼成一個<strong>平角（180°）</strong>，驗證了三角形內角和恆為 180° 的事實。</p>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <h4>三角形的內角和</h4>
+        <p>任意三角形的三個內角之和等於 180°。</p>
+        <span class="t-formula">∠A + ∠B + ∠C = 180°</span>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 重要推論</div>
+        <h4>直角三角形的兩個銳角互餘</h4>
+        <p>若 △ABC 中 ∠B = 90°，則：<br>
+        ∠A + 90° + ∠C = 180°，所以 ∠A + ∠C = 90°，即 ∠A 與 ∠C 互餘。</p>
+      </div>
+
+      <!-- 例2 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 2</span>
+          <span class="example-name">三角形的內角和</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            如圖，在 △ABC 中，∠A + ∠B = 130°，求 ∠C 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>套用三角形內角和公式：</strong><br>
+                <span class="math">∠A + ∠B + ∠C = 180°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>代入已知條件：</strong><br>
+                <span class="math">130° + ∠C = 180°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>解出 ∠C：</strong><br>
+                <span class="math">∠C = 180° − 130° = 50°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：∠C = 50°</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 外角和 -->
+    <div class="sub-section" id="sec2-exterior">
+      <h3 class="sub-title">② 三角形的外角和</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        三角形一個內角的一邊與另一邊的<strong>延長線</strong>所夾的角，稱為這個內角的<strong>外角</strong>。每一個內角都與對應的外角互補。
+      </p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="380" height="200" viewBox="0 0 380 200">
+            <!-- 三角形 -->
+            <polygon points="190,30 50,170 310,170" fill="rgba(52,152,219,.12)" stroke="#2980b9" stroke-width="2"/>
+            <!-- 延長線 -->
+            <line x1="190" y1="30" x2="240" y2="10" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="50" y1="170" x2="10" y2="170" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="310" y1="170" x2="360" y2="170" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <!-- 外角弧 -->
+            <path d="M190,30 L220,18 A20,20 0 0,0 210,42" fill="rgba(192,57,43,.25)"/>
+            <path d="M50,170 L25,170 A20,20 0 0,1 30,152" fill="rgba(39,174,96,.25)"/>
+            <path d="M310,170 L340,170 A20,20 0 0,0 330,152" fill="rgba(230,126,34,.25)"/>
+            <!-- Labels -->
+            <text x="218" y="25" font-size="13" fill="#c0392b" font-weight="bold">外角∠1</text>
+            <text x="5" y="148" font-size="13" fill="#27ae60" font-weight="bold">∠3</text>
+            <text x="340" y="148" font-size="13" fill="#e67e22" font-weight="bold">∠2</text>
+            <text x="185" y="25" font-size="12" fill="#2980b9">A</text>
+            <text x="40" y="185" font-size="12" fill="#2980b9">B</text>
+            <text x="310" y="185" font-size="12" fill="#2980b9">C</text>
+            <!-- 說明 -->
+            <text x="85" y="135" font-size="12" fill="#555">∠1 + ∠2 + ∠3 = 360°</text>
+            <text x="85" y="155" font-size="12" fill="#555">（一組外角和 = 周角）</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>圖中，∠1 是頂角 A 的外角，∠2 是角 C 的外角，∠3 是角 B 的外角。這三個外角各在其對應內角的延長線方向。<br>
+          若以順時針方向繞三角形一圈，在每個頂點旋轉的角度總和，剛好等於一個<strong>周角 360°</strong>。</p>
+        </div>
+      </div>
+
+      <div class="theorem">
+        <h4>三角形的外角和</h4>
+        <p>任意三角形的<strong>一組外角和</strong>剛好形成一個周角。</p>
+        <span class="t-formula">∠1 + ∠2 + ∠3 = 360°</span>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 數學推導</div>
+        <h4>用內角和推導外角和</h4>
+        <p>由「每個內角與外角互補」得：</p>
+        <p>∠BAC + ∠1 = 180°　…①<br>
+           ∠ABC + ∠2 = 180°　…②<br>
+           ∠ACB + ∠3 = 180°　…③</p>
+        <p>①+②+③ 得：<br>
+        （∠BAC + ∠ABC + ∠ACB）+（∠1 + ∠2 + ∠3）= 540°<br>
+        因為三角形內角和 = 180°，<br>
+        所以 ∠1 + ∠2 + ∠3 = 540° − 180° = <strong>360°</strong></p>
+      </div>
+
+      <!-- 例3 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 3</span>
+          <span class="example-name">三角形的外角和</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            如圖，∠1、∠2、∠3 分別為 ∠BAC、∠ABC、∠ACB 的外角。若 ∠1 = 120°，∠2 = 130°，求 ∠3 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>套用外角和公式：</strong><br>
+                <span class="math">∠1 + ∠2 + ∠3 = 360°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>代入已知：</strong><br>
+                <span class="math">120° + 130° + ∠3 = 360°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>求解：</strong><br>
+                <span class="math">∠3 = 360° − 250° = 110°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：∠3 = 110°</div>
+            <div style="margin-top:12px; font-size:13px; color:var(--ink3);">
+              📝 符號說明：「因為」可用 ∵ 表示；「所以」可用 ∴ 表示。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 外角定理 -->
+    <div class="sub-section" id="sec2-theorem">
+      <h3 class="sub-title">③ 三角形的外角定理</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        與某個外角<strong>不相鄰</strong>的兩個內角，稱為這個外角的<strong>內對角</strong>。
+      </p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="360" height="180" viewBox="0 0 360 180">
+            <!-- 三角形 -->
+            <polygon points="180,30 30,160 280,160" fill="rgba(52,152,219,.1)" stroke="#2980b9" stroke-width="2"/>
+            <!-- 延長線 -->
+            <line x1="180" y1="30" x2="300" y2="10" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <!-- 外角弧 -->
+            <path d="M180,30 L245,13 A28,28 0 0,0 225,48 Z" fill="rgba(192,57,43,.2)"/>
+            <!-- 內角弧 -->
+            <path d="M30,160 L60,160 A24,24 0 0,0 50,140 Z" fill="rgba(39,174,96,.25)"/>
+            <path d="M280,160 L255,160 A24,24 0 0,1 264,140 Z" fill="rgba(230,126,34,.25)"/>
+            <!-- Labels -->
+            <text x="245" y="25" font-size="13" fill="#c0392b" font-weight="bold">∠1（外角）</text>
+            <text x="32" y="145" font-size="13" fill="#27ae60" font-weight="bold">∠B</text>
+            <text x="258" y="145" font-size="13" fill="#e67e22" font-weight="bold">∠C</text>
+            <text x="174" y="28" font-size="12" fill="#333">A</text>
+            <text x="20" y="175" font-size="12" fill="#333">B</text>
+            <text x="278" y="175" font-size="12" fill="#333">C</text>
+            <!-- 等式 -->
+            <text x="60" y="100" font-size="13" fill="#c0392b" font-weight="bold">∠1 = ∠B + ∠C</text>
+            <text x="60" y="120" font-size="12" fill="#555">外角 = 兩個內對角之和</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>∠1 是頂角 A 的外角（紅色），而 ∠B（綠色）和 ∠C（橘色）是與外角 ∠1 <strong>不相鄰</strong>的兩個內角，即 ∠1 的兩個<strong>內對角</strong>。由推導可知，∠1 = ∠B + ∠C。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 推導過程</div>
+        <h4>為什麼外角 = 兩個內對角之和？</h4>
+        <p>∠BAC + ∠1 = 180°（內角與外角互補）…①<br>
+           ∠BAC + ∠B + ∠C = 180°（三角形內角和）…②<br>
+           由①②可知：∠BAC + ∠1 = ∠BAC + ∠B + ∠C<br>
+           消去 ∠BAC，得 <strong>∠1 = ∠B + ∠C</strong></p>
+      </div>
+
+      <div class="theorem">
+        <h4>三角形的外角定理</h4>
+        <p>三角形<strong>任一個外角</strong>等於其<strong>兩個內對角的和</strong>。</p>
+        <span class="t-formula">外角 = 兩個不相鄰內角之和</span>
+      </div>
+
+      <!-- 例4 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 4</span>
+          <span class="example-name">三角形的外角定理</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            <strong>第1小題：</strong>在 △ABC 中，∠1 是 ∠ACB 的一個外角。若 ∠A = 50°，∠B = 75°，求 ∠1 的度數。<br>
+            <strong>第2小題：</strong>在 △DEF 中，∠2 是 ∠DEF 的一個外角。若 ∠D = 25°，∠2 = 60°，求 ∠F 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <p style="font-weight:700; margin-bottom:10px; color:var(--ink);">第1小題：</p>
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                確認外角與哪個內角對應：∠1 是 ∠ACB 的外角，其兩個內對角為 ∠A 和 ∠B。
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                套用外角定理：<span class="math">∠1 = ∠A + ∠B = 50° + 75° = 125°</span>
+              </div>
+            </div>
+            <div class="answer-box" style="margin-bottom:16px;">✅ ∠1 = 125°</div>
+
+            <p style="font-weight:700; margin-bottom:10px; color:var(--ink);">第2小題：</p>
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                ∠2 是 ∠DEF 的外角，其兩個內對角為 ∠D 和 ∠F。
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                套用外角定理：<span class="math">∠2 = ∠D + ∠F</span><br>
+                <span class="math">60° = 25° + ∠F</span><br>
+                <span class="math">∠F = 60° − 25° = 35°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ ∠F = 35°</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 例5 進階應用 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 5</span>
+          <span class="example-name">三角形外角定理的應用（進階）</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            如圖，在 △ABC 中，D 點在 BC 上，E 點在 AD 上。<br>
+            若 ∠CAD = 30°，∠C = 65°，∠DBE = 25°，則：<br>
+            （1）∠1 是哪個三角形的一個外角？並求出 ∠1 的度數。<br>
+            （2）∠2 是哪個三角形的一個外角？並求出 ∠2 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <div class="callout callout-warn" style="margin-bottom:14px;">
+              <div class="callout-label">⚠️ 解題策略</div>
+              <p>遇到多個三角形共用頂點或邊的情況，要<strong>先找出各角屬於哪個三角形的外角</strong>，再套用定理。</p>
+            </div>
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>∠1 是 △ADC 的一個外角：</strong><br>
+                <span class="math">∠1 = ∠CAD + ∠C = 30° + 65° = 95°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>∠2 是 △BED 的一個外角：</strong><br>
+                ∠2 的兩個內對角是 ∠1 和 ∠DBE<br>
+                <span class="math">∠2 = ∠1 + ∠DBE = 95° + 25° = 120°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：∠1 = 95°，∠2 = 120°</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3: 多邊形
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="sec3">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num">3</span> 多邊形的內角與外角</h2>
+
+    <!-- 凸多邊形 -->
+    <div class="sub-section">
+      <h3 class="sub-title">① 凸多邊形與凹多邊形</h3>
+
+      <div class="callout callout-key">
+        <div class="callout-label">⭐ 核心定義</div>
+        <h4>對角線</h4>
+        <p>多邊形內任一頂點和<strong>不相鄰頂點</strong>的連線段，稱為多邊形的<strong>對角線</strong>。</p>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="400" height="180" viewBox="0 0 400 180">
+            <!-- 凸多邊形 五邊形 -->
+            <polygon points="100,20 165,55 145,130 55,130 35,55" fill="rgba(52,152,219,.12)" stroke="#2980b9" stroke-width="2"/>
+            <!-- 對角線 -->
+            <line x1="100" y1="20" x2="145" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="100" y1="20" x2="55" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="60" y="160" font-size="12" fill="#333" text-anchor="middle">凸多邊形</text>
+            <text x="60" y="173" font-size="11" fill="#27ae60">（對角線在內部）</text>
+
+            <!-- 凹多邊形 -->
+            <polygon points="280,20 340,60 320,100 300,70 260,100 240,60" fill="rgba(230,126,34,.12)" stroke="#e67e22" stroke-width="2"/>
+            <!-- 對角線越界 -->
+            <line x1="280" y1="20" x2="260" y2="100" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="280" y1="20" x2="320" y2="100" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="290" y="125" font-size="12" fill="#333" text-anchor="middle">凹多邊形</text>
+            <text x="290" y="138" font-size="11" fill="#c0392b">（有對角線在外部）</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p><strong>凸多邊形</strong>（左）：五邊形所有的對角線（虛紅線）都在圖形內部，因此為凸多邊形。<br>
+          <strong>凹多邊形</strong>（右）：六邊形至少有一條對角線或其一部分在圖形外部，因此為凹多邊形。<br>
+          本課程中，若無特別說明，<strong>多邊形均指凸多邊形</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- n邊形內角和 -->
+    <div class="sub-section" id="sec3-polygon">
+      <h3 class="sub-title">② n 邊形的內角和</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        從多邊形的一個頂點畫出所有對角線，可以將多邊形分割成若干個三角形。每個三角形的內角和為 180°，因此可以求出多邊形的內角和。
+      </p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-box">
+          <svg width="400" height="160" viewBox="0 0 400 160">
+            <!-- 四邊形 -->
+            <polygon points="60,20 120,20 140,130 20,130" fill="rgba(39,174,96,.12)" stroke="#27ae60" stroke-width="2"/>
+            <line x1="60" y1="20" x2="140" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="10" y="13" font-size="11" fill="#333">A</text>
+            <text x="62" y="13" font-size="11" fill="#333">4邊形</text>
+            <text x="62" y="155" font-size="11" fill="#333" text-anchor="middle">2個△ → 360°</text>
+
+            <!-- 五邊形 -->
+            <polygon points="210,20 265,45 255,130 155,130 145,45" fill="rgba(41,128,185,.12)" stroke="#2980b9" stroke-width="2"/>
+            <line x1="210" y1="20" x2="255" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="210" y1="20" x2="155" y2="130" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="200" y="13" font-size="11" fill="#333">5邊形</text>
+            <text x="205" y="155" font-size="11" fill="#333" text-anchor="middle">3個△ → 540°</text>
+
+            <!-- 六邊形 -->
+            <polygon points="340,20 380,55 370,120 300,130 262,85 295,40" fill="rgba(192,57,43,.1)" stroke="#c0392b" stroke-width="2"/>
+            <line x1="340" y1="20" x2="370" y2="120" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="340" y1="20" x2="300" y2="130" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="340" y1="20" x2="262" y2="85" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="323" y="13" font-size="11" fill="#333">6邊形</text>
+            <text x="325" y="155" font-size="11" fill="#333" text-anchor="middle">4個△ → 720°</text>
+          </svg>
+        </div>
+        <div class="callout callout-img" style="border-radius:0 0 8px 8px; margin:0;">
+          <div class="callout-label">🖼️ 圖說</div>
+          <p>從頂點 A 畫出所有對角線（紅/橘虛線），可以將多邊形切分為若干個三角形：<br>
+          • 四邊形可切分成 <strong>2 個</strong>三角形 → 內角和 = 2 × 180° = <strong>360°</strong><br>
+          • 五邊形可切分成 <strong>3 個</strong>三角形 → 內角和 = 3 × 180° = <strong>540°</strong><br>
+          • 六邊形可切分成 <strong>4 個</strong>三角形 → 內角和 = 4 × 180° = <strong>720°</strong><br>
+          規律：n 邊形可切成 (n−2) 個三角形。</p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <div class="fb-label">🔑 核心公式</div>
+        <div class="fb-formula">n 邊形的內角和 = (n − 2) × 180°</div>
+        <div class="fb-note">n = 多邊形的邊數（n ≥ 3）</div>
+      </div>
+
+      <table class="polygon-table">
+        <thead>
+          <tr>
+            <th>邊數 n</th>
+            <th>三角形個數</th>
+            <th>內角和</th>
+            <th>例子</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3（三角形）</td>
+            <td>1</td>
+            <td class="highlight-cell">180°</td>
+            <td>三角形</td>
+          </tr>
+          <tr>
+            <td>4（四邊形）</td>
+            <td>2</td>
+            <td class="highlight-cell">360°</td>
+            <td>矩形、菱形</td>
+          </tr>
+          <tr>
+            <td>5（五邊形）</td>
+            <td>3</td>
+            <td class="highlight-cell">540°</td>
+            <td>五角星底部</td>
+          </tr>
+          <tr>
+            <td>6（六邊形）</td>
+            <td>4</td>
+            <td class="highlight-cell">720°</td>
+            <td>蜂巢結構</td>
+          </tr>
+          <tr>
+            <td>8（八邊形）</td>
+            <td>6</td>
+            <td class="highlight-cell">1080°</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 正n邊形 -->
+    <div class="sub-section" id="sec3-regular">
+      <h3 class="sub-title">③ 正 n 邊形的內角與外角</h3>
+      <p style="font-size:15px; color:var(--ink2); margin-bottom:14px;">
+        若 n 邊形的每一個內角都相等，且每一個邊長也都相等，稱為<strong>正 n 邊形</strong>。
+      </p>
+
+      <div class="callout callout-key">
+        <div class="callout-label">⭐ 核心公式</div>
+        <h4>正 n 邊形每一個內角的度數</h4>
+        <p>由於每個內角相等，所以：</p>
+        <span class="formula">每個內角 = (n − 2) × 180° ÷ n</span>
+      </div>
+
+      <div class="callout callout-key">
+        <div class="callout-label">⭐ 核心公式</div>
+        <h4>正 n 邊形每一個外角的度數</h4>
+        <p>由於內角與外角互補：</p>
+        <span class="formula">每個外角 = 360° ÷ n</span>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 推導說明</div>
+        <h4>為什麼外角 = 360°/n？</h4>
+        <p>正 n 邊形每個內角 = (n−2)×180°/n</p>
+        <p>外角 = 180° − 內角 = 180° − (n−2)×180°/n</p>
+        <p>= [180°×n − (n−2)×180°] / n = [180°×n − 180°×n + 360°] / n = <strong>360°/n</strong></p>
+      </div>
+
+      <!-- 例8 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 8</span>
+          <span class="example-name">正 n 邊形的內角與外角</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            若正 n 邊形的每一個內角為 150°，求 n 的值。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明（兩種方法）
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <p style="font-weight:700; margin-bottom:10px; color:var(--ink);">【解法一】直接用內角公式：</p>
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                套用公式：<span class="math">(n−2) × 180° / n = 150°</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                移項化簡：<span class="math">180n − 360 = 150n</span><br>
+                <span class="math">30n = 360</span><br>
+                <span class="math">n = 12</span>
+              </div>
+            </div>
+
+            <p style="font-weight:700; margin:16px 0 10px; color:var(--ink);">【解法二】先求外角再計算（較快捷）：</p>
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                每個外角 = 180° − 150° = <strong>30°</strong>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <span class="math">360° / n = 30°</span>，故 <span class="math">n = 360 ÷ 30 = 12</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：n = 12（正十二邊形）</div>
+            <div style="margin-top:12px; font-size:13px; color:var(--ink3);">
+              💡 技巧：解法二先求外角再套 360°/n = 外角，通常計算更簡便。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 例7 -->
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-num">例題 7</span>
+          <span class="example-name">多邊形的內角和與外角綜合應用</span>
+        </div>
+        <div class="example-body">
+          <div class="example-q">
+            在五邊形 ABCDE 中，∠A = 120°，∠B = 150°，∠C = 45°，設 ∠D：∠AED = 2：3，∠1 為 ∠AED 的外角，求 ∠1 的度數。
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">
+            💡 展開解題過程與步驟說明
+            <span class="toggle-arrow">▾</span>
+          </button>
+          <div class="solution-body">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                設 ∠D = 2k°，∠AED = 3k°
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                五邊形內角和 = (5−2) × 180° = <strong>540°</strong><br>
+                <span class="math">120 + 150 + 45 + 2k + 3k = 540</span><br>
+                <span class="math">315 + 5k = 540</span><br>
+                <span class="math">5k = 225，k = 45</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                ∠AED = 3k = 3 × 45° = <strong>135°</strong>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                ∠1 是 ∠AED 的外角，∠1 + ∠AED = 180°<br>
+                <span class="math">∠1 = 180° − 135° = 45°</span>
+              </div>
+            </div>
+            <div class="answer-box">✅ 答：∠1 = 45°</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SUMMARY
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="summary">
+    <a href="#toc" class="back-to-map">↑ 回到學習架構圖</a>
+    <h2 class="section-title"><span class="sec-num" style="background:var(--gold);">★</span> 重點回顧 3-1</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>❶ 互補與互餘</h4>
+        <p>∠A + ∠B = 180° → 互補<br>
+           ∠A + ∠B = 90° → 互餘<br>
+           等角的補角相等，等角的餘角相等。</p>
+      </div>
+
+      <div class="summary-card teal">
+        <h4>❷ 對頂角相等</h4>
+        <p>兩直線相交於一點時，形成兩組對頂角，兩組對頂角分別相等。</p>
+        <span class="sc-formula">∠1 = ∠3，∠2 = ∠4</span>
+      </div>
+
+      <div class="summary-card blue">
+        <h4>❸ 三角形內角和</h4>
+        <p>任意三角形的三個內角之和為 180°。</p>
+        <span class="sc-formula">∠A + ∠B + ∠C = 180°</span>
+      </div>
+
+      <div class="summary-card">
+        <h4>❹ 三角形外角和</h4>
+        <p>任意三角形的一組外角和為 360°。</p>
+        <span class="sc-formula">∠1 + ∠2 + ∠3 = 360°</span>
+      </div>
+
+      <div class="summary-card green">
+        <h4>❺ 三角形外角定理</h4>
+        <p>任一個外角等於其兩個內對角的和；且每個內角與其對應外角互補。</p>
+        <span class="sc-formula">外角 = 兩內對角之和</span>
+      </div>
+
+      <div class="summary-card teal">
+        <h4>❻ n 邊形內角和</h4>
+        <p>n 邊形的內角和公式，其中 n 為多邊形的邊數。</p>
+        <span class="sc-formula">(n − 2) × 180°</span>
+      </div>
+
+      <div class="summary-card blue">
+        <h4>❼ 正 n 邊形每個內角</h4>
+        <p>每個內角相等，由內角和除以邊數得。</p>
+        <span class="sc-formula">(n − 2) × 180° ÷ n</span>
+      </div>
+
+      <div class="summary-card">
+        <h4>❽ 正 n 邊形每個外角</h4>
+        <p>每個外角相等，所有外角和為 360°。</p>
+        <span class="sc-formula">360° ÷ n</span>
+      </div>
+    </div>
+
+    <div class="callout callout-warn" style="margin-top:24px;">
+      <div class="callout-label">⚠️ 常見錯誤提醒</div>
+      <ul>
+        <li>外角定理的「內對角」是<strong>不相鄰</strong>的兩個內角，不是相鄰的那一個。</li>
+        <li>三角形外角和（360°）≠ 三角形內角和（180°），兩者不要混淆。</li>
+        <li>正 n 邊形外角公式 360°/n 僅適用於<strong>正多邊形</strong>（每邊等長、每角相等）。</li>
+        <li>n 邊形外角和恆為 360°（凸多邊形），但各個外角不一定相等。</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer style="background:var(--ink); color:rgba(245,242,235,.5); text-align:center; padding:28px 20px; font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:.05em;">
+  國中數學 二下 第三章 3-1 內角與外角 ／ 學習整理 ／ 如有疑問請詢問老師
+</footer>
+
+<script>
+function toggleSolution(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('show');
+}
+</script>
+</body>
+</html>
